@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS // Advanced Telemetry</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    
+    <!-- Custom CSS (Updated with relative path for Live Server) -->
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    
+    <div class="grid-container">
+        <header class="sys-header">
+            <div class="glitch" data-text="NEXUS CONTROLS">NEXUS CONTROLS</div>
+            <div class="status-indicator">
+                <div class="pulse"></div> AI ENGINE ONLINE
+            </div>
+            <div class="glitch" data-text="NEXUS CONTROLS">NEXUS CONTROLS</div>
+            
+            <!-- NEW: Threat Injection Buttons -->
+            <div class="control-panel" style="display: flex; gap: 10px;">
+                <button onclick="launchAttack('API-Gateway')" style="background: rgba(244, 63, 94, 0.2); border: 1px solid var(--red); color: var(--red); padding: 5px 15px; cursor: pointer; font-family: monospace; border-radius: 4px;">SABOTAGE API</button>
+                <button onclick="launchAttack('User-DB')" style="background: rgba(244, 63, 94, 0.2); border: 1px solid var(--red); color: var(--red); padding: 5px 15px; cursor: pointer; font-family: monospace; border-radius: 4px;">CRASH DATABASE</button>
+                <button onclick="launchAttack('Auth-Service')" style="background: rgba(244, 63, 94, 0.2); border: 1px solid var(--red); color: var(--red); padding: 5px 15px; cursor: pointer; font-family: monospace; border-radius: 4px;">DDOS AUTH</button>
+            </div>
+
+            <div class="status-indicator">
+                <div class="pulse"></div> AI ENGINE ONLINE
+            </div>
+        </header>
+
+        <main class="dashboard-core">
+            <!-- D3 Topology Panel -->
+            <section class="glass-panel" id="topology-panel">
+                <div class="panel-header">
+                    <span class="icon">⎈</span>
+                    <h2>NEURAL TOPOLOGY</h2>
+                </div>
+                <div id="d3-canvas"></div>
+            </section>
+
+            <!-- AG Grid Panel -->
+            <section class="glass-panel" id="grid-panel">
+                <div class="panel-header">
+                    <span class="icon">⌗</span>
+                    <h2>EVENT STREAM</h2>
+                </div>
+                <div id="ag-grid-container" class="ag-theme-alpine-dark"></div>
+            </section>
+            
+            <!-- Terminal Panel -->
+            <section class="glass-panel" id="terminal-panel">
+                <div class="panel-header">
+                    <span class="icon">_></span>
+                    <h2>SYS_LOGS</h2>
+                </div>
+                <div id="terminal-output"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom JavaScript (Updated with relative paths for Live Server) -->
+    <script src="./js/d3_topology.js"></script>
+    <script src="./js/ag_grid_table.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
